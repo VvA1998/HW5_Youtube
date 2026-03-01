@@ -18,8 +18,9 @@ Create a `.env` file in the project root with:
 | `REACT_APP_GEMINI_API_KEY` | Yes | Frontend (baked in at build) | Google Gemini API key. Get one at [Google AI Studio](https://aistudio.google.com/apikey). |
 | `REACT_APP_MONGODB_URI` | Yes | Backend | MongoDB Atlas connection string. Format: `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/` |
 | `REACT_APP_API_URL` | Production only | Frontend (baked in at build) | Full URL of the backend, e.g. `https://your-backend.onrender.com`. Leave blank for local dev (proxy handles it). |
+| `YOUTUBE_API_KEY` | For YouTube download | Backend | Google YouTube Data API v3 key. Required for **YouTube Channel Download** and the Veritasium script. Get one at [Google Cloud Console](https://console.cloud.google.com/apis/credentials) (enable YouTube Data API v3). |
 
-The backend also accepts `MONGODB_URI` or `REACT_APP_MONGO_URI` as the MongoDB connection string if you prefer those names.
+The backend also accepts `MONGODB_URI` or `REACT_APP_MONGO_URI` as the MongoDB connection string if you prefer those names. For YouTube, it also accepts `REACT_APP_YOUTUBE_API_KEY`.
 
 ### Example `.env` (local development)
 
@@ -27,7 +28,20 @@ The backend also accepts `MONGODB_URI` or `REACT_APP_MONGO_URI` as the MongoDB c
 REACT_APP_GEMINI_API_KEY=AIzaSy...
 REACT_APP_MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/
 # REACT_APP_API_URL not needed locally — the dev server proxies /api to localhost:3001
+# YOUTUBE_API_KEY=your_youtube_data_api_v3_key   # optional; needed for YouTube Channel Download
 ```
+
+## YouTube Channel Download & Veritasium Script
+
+After login, use the **YouTube Channel Download** tab to fetch video metadata (title, description, transcript when available, duration, release date, view/like/comment counts, video and thumbnail URLs) for any channel. Enter a channel URL (e.g. `https://www.youtube.com/@veritasium`) and optional max videos (default 10, max 100), then click Download. When complete, you can download the result as JSON.
+
+To pre-generate the Veritasium channel data file used by the app or tests, run:
+
+```bash
+node server/scripts/download_veritasium.js
+```
+
+This fetches 10 videos from [https://www.youtube.com/@veritasium](https://www.youtube.com/@veritasium) and writes `public/veritasium_channel_data.json`. Ensure `YOUTUBE_API_KEY` (or `REACT_APP_YOUTUBE_API_KEY`) is set in your `.env` before running.
 
 ## MongoDB Setup
 
@@ -201,6 +215,8 @@ All packages are installed via `npm install`. Key dependencies:
 | `bcryptjs` | Password hashing |
 | `cors` | Cross-origin request headers |
 | `dotenv` | Load `.env` variables |
+| `googleapis` | YouTube Data API v3 (channel/video metadata) |
+| `youtube-transcript` | Fetch video captions/transcripts |
 
 ### Dev / Tooling
 

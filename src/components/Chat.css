@@ -975,3 +975,187 @@
 .chat-empty-state p {
   margin: 0;
 }
+
+/* ── Play video card (play_video tool) ───────────────────────────────────── */
+
+.play-video-card {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 320px;
+  margin: 0.75rem 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.play-video-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.play-video-card-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #1a1a2e;
+}
+
+.play-video-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-video-card-title {
+  padding: 0.65rem 0.75rem 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.3;
+}
+
+.play-video-card-hint {
+  padding: 0 0.75rem 0.65rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Metric vs time chart (plot_metric_vs_time tool) ───────────────────────── */
+
+.metric-vs-time-chart {
+  margin: 1rem 0 0.4rem;
+  padding: 1rem 0.5rem 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.metric-vs-time-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  margin: 0 0 0.5rem 0;
+}
+
+.metric-vs-time-inner {
+  cursor: pointer;
+  min-height: 200px;
+}
+
+.metric-vs-time-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.metric-vs-time-lightbox-inner {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 1.25rem;
+  max-width: 95vw;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metric-vs-time-lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.lightbox-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  line-height: 1;
+}
+
+.lightbox-close:hover {
+  color: #fff;
+}
+
+.metric-vs-time-lightbox-actions {
+  margin-top: 0.75rem;
+}
+
+.lightbox-download {
+  font-size: 0.9rem;
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.lightbox-download:hover {
+  text-decoration: underline;
+}
+
+/* ── Generated image (generateImage tool) + lightbox ───────────────────────── */
+
+.chat-msg-generated-image {
+  margin: 0.75rem 0;
+}
+
+.chat-msg-generated-image img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.chat-msg-generated-image img:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.generated-image-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.generated-image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: pointer;
+}
+
+.generated-image-lightbox img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: default;
+}
+
+.msg-json-badge {
+  display: inline-block;
+  margin: 0.25rem 0;
+  padding: 0.35rem 0.6rem;
+  background: rgba(76, 201, 240, 0.15);
+  border: 1px solid rgba(76, 201, 240, 0.35);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #7dd3fc;
+}

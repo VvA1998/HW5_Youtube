@@ -5,3 +5,49 @@
 .App {
   min-height: 100vh;
 }
+
+.app-with-tabs {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem;
+  background: #0d1117;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.app-tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.app-tab.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.app-tab.logout {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.app-tab.logout:hover {
+  color: #fff;
+}
